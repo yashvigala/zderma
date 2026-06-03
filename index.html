@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ZDERMA — choose a direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Syne:wght@700;800&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:'Space Mono',monospace;height:100vh;overflow:hidden}
+.split{display:flex;height:100vh}@media(max-width:760px){.split{flex-direction:column}}
+.half{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:8vw;text-decoration:none;position:relative;transition:flex .5s ease;overflow:hidden}
+.half:hover{flex:1.4}
+.a{background:#f1ebe3;color:#211d1a}.b{background:#0c0c0d;color:#f3f0ea}.c{background:#f4ece1;color:#16140f;border-left:1px solid #e3d9cb}
+.tag{font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+.a h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(40px,6vw,86px);line-height:.95;margin:18px 0}
+.b h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(40px,6vw,86px);line-height:.9;text-transform:uppercase;margin:18px 0}
+.c h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,64px);line-height:.92;text-transform:uppercase;margin:18px 0}.c h2 .acid{color:#5e6b00}
+.b h2 .acid{color:#d6ff3f}
+.desc{max-width:34ch;font-size:13px;line-height:1.7;opacity:.7}
+.go{margin-top:30px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:4px}
+.lead{position:fixed;top:24px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#888;z-index:5}
+</style></head><body>
+<div class="lead">ZDERMA · three directions · pick one</div>
+<div class="split">
+  <a class="half a" href="clinical.html">
+    <div class="tag">Direction 01</div>
+    <h2>Clinical-<br>Luxe.</h2>
+    <div class="desc">Aesop-style restraint. Soft skin-tones, editorial serif, calm cinematic scroll. Premium, trustworthy, derma-credible.</div>
+    <div class="go">Enter →</div>
+  </a>
+  <a class="half b" href="kinetic.html">
+    <div class="tag">Direction 02</div>
+    <h2>Bold-<br><span class="acid">Kinetic.</span></h2>
+    <div class="desc">Dark, acid-lime, oversized type. Horizontal product drop, custom cursor, heavy GSAP motion. Maximum wow.</div>
+    <div class="go">Enter →</div>
+  </a>
+  <a class="half c" href="kinetic-light.html">
+    <div class="tag">Direction 03</div>
+    <h2>Kinetic<br><span class="acid">Light.</span></h2>
+    <div class="desc">Same bold motion, bright canvas — cream &amp; ink with lime pops. Editorial energy, daytime feel.</div>
+    <div class="go">Enter →</div>
+  </a>
+</div>
+</body></html>

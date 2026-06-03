@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ZDERMA — SKIN. SCIENCE. SORTED.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Mono:wght@400;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<style>
+:root{--bg:#0c0c0d;--ink:#f3f0ea;--mut:#8c887f;--acid:#d6ff3f;--line:#26262a}
+*{box-sizing:border-box;margin:0}html,body{background:var(--bg);color:var(--ink)}
+body{font-family:'Archivo',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;cursor:none}
+.syne{font-family:'Syne',sans-serif}.mono{font-family:'Space Mono',monospace}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#cur{position:fixed;width:26px;height:26px;border:1.5px solid var(--acid);border-radius:50%;z-index:99;pointer-events:none;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:difference}
+@media(pointer:coarse){body{cursor:auto}#cur{display:none}}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:20px 34px}
+nav .wm{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;letter-spacing:.04em}
+nav .nl{display:flex;gap:24px;font-size:12px;letter-spacing:.06em}@media(max-width:720px){nav .nl{display:none}}
+nav .nl span,a{color:var(--ink);text-decoration:none}
+section{position:relative;z-index:2;padding:0 34px}
+.acid{color:var(--acid)}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:80px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);z-index:0;opacity:.55}
+.b1{width:50vw;height:50vw;background:#3a4a12;left:-10vw;top:-6vw}
+.b2{width:40vw;height:40vw;background:#4d2a1f;right:-6vw;bottom:-10vw}
+.htag{position:relative;z-index:2;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.06em;color:var(--mut);margin-bottom:28px}
+.hbig{position:relative;z-index:2;font-family:'Syne',sans-serif;font-weight:800;line-height:.84;letter-spacing:-.02em;font-size:clamp(64px,16.5vw,290px);text-transform:uppercase}
+.hbig .o{color:transparent;-webkit-text-stroke:1.4px var(--ink)}
+.hsub{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:end;margin-top:34px;gap:24px;flex-wrap:wrap}
+.hsub p{max-width:420px;font-size:16px;line-height:1.6;color:#c8c4ba}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--acid);color:#0c0c0d;padding:16px 28px;border-radius:40px;font-weight:600;font-size:13px;letter-spacing:.06em;text-decoration:none;border:0;cursor:none}
+/* big marquee */
+.bmq{overflow:hidden;white-space:nowrap;border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:24px 0;margin-top:10px;background:var(--acid);color:#0c0c0d}
+.bmq div{display:inline-block;animation:k 22s linear infinite;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(34px,6vw,84px);text-transform:uppercase}
+.bmq span{margin:0 22px}
+@keyframes k{to{transform:translateX(-50%)}}
+/* section head */
+.kh{display:flex;justify-content:space-between;align-items:end;margin:130px 0 40px;border-bottom:1px solid var(--line);padding-bottom:18px;gap:16px;flex-wrap:wrap}
+.kh h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(34px,7vw,96px);text-transform:uppercase;line-height:.9}
+.kh .mono{color:var(--mut);font-size:12px}
+/* horizontal products */
+.hscroll{overflow:hidden}
+.htrack{display:flex;gap:30px;width:max-content;padding:10px 0 30px}
+.panel{position:relative;width:78vw;max-width:680px;height:74vh;max-height:660px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(160deg,#141416,#0e0e10);overflow:hidden;cursor:none;display:flex;flex-direction:column;justify-content:space-between;padding:40px}
+.panel:hover{border-color:var(--acid)}
+.panel .pn{font-family:'Space Mono',monospace;color:var(--acid);font-size:14px}
+.panel .pv{position:absolute;right:-30px;bottom:-20px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));opacity:.96}
+.panel h3{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,66px);text-transform:uppercase;line-height:.9;max-width:11ch;position:relative;z-index:2}
+.panel .pb{position:relative;z-index:2;max-width:42ch;color:#b6b2a8;font-size:14.5px;line-height:1.55}
+.panel .pf{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}
+.panel .pf b{font-size:22px}.panel .pf s{color:#7d7a72;margin-left:8px}
+.panel .open{background:var(--acid);color:#0c0c0d;border:0;border-radius:30px;padding:12px 22px;font-weight:600;font-size:12px;letter-spacing:.06em;cursor:none}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--bg);padding:40px 26px}
+.stat .n{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(44px,7vw,92px);line-height:.9;color:var(--acid)}
+.stat .l{margin-top:12px;font-size:13px;color:var(--mut);letter-spacing:.04em}
+/* manifesto */
+.kman{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(28px,5vw,72px);line-height:1.05;text-transform:uppercase}
+.kman .w{display:inline-block}.kman .acid{color:var(--acid)}
+/* ritual */
+.kr{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:820px){.kr{grid-template-columns:1fr 1fr}}
+.kstep{border:1px solid var(--line);border-radius:18px;padding:28px;transition:.3s}.kstep:hover{background:#141416;border-color:var(--acid)}
+.kstep .n{font-family:'Space Mono',monospace;color:var(--acid);font-size:13px}
+.kstep h4{font-family:'Syne',sans-serif;font-weight:800;font-size:26px;text-transform:uppercase;margin:14px 0 8px}
+.kstep p{font-size:13.5px;color:#a7a39a;line-height:1.5}
+/* reviews marquee */
+.rmq{overflow:hidden;white-space:nowrap}
+.rmq .tr{display:inline-flex;gap:18px;animation:k 36s linear infinite}
+.rcard{white-space:normal;width:330px;border:1px solid var(--line);border-radius:18px;padding:26px}
+.rcard .st{color:var(--acid);letter-spacing:3px}.rcard p{font-size:16px;line-height:1.45;margin:12px 0}.rcard .who{font-size:11px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+/* newsletter + footer */
+.knl{margin-top:130px;border:1px solid var(--line);border-radius:26px;padding:80px 44px;text-align:center;background:radial-gradient(circle at 50% 0%,#1a1c10,transparent 70%)}
+.knl h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(40px,9vw,140px);text-transform:uppercase;line-height:.86}
+.knl .field{margin:34px auto 0;max-width:520px;display:flex;border:1px solid var(--line);border-radius:40px;overflow:hidden}
+.knl input{flex:1;background:none;border:0;color:var(--ink);padding:17px 22px;font-family:inherit;outline:none}
+.knl button{background:var(--acid);color:#0c0c0d;border:0;padding:0 30px;font-weight:600;cursor:none}
+footer{position:relative;z-index:2;padding:50px 34px 40px}
+footer .big{font-family:'Syne',sans-serif;font-weight:800;font-size:18vw;line-height:.8;color:transparent;-webkit-text-stroke:1px var(--line);text-transform:uppercase}
+footer .fr{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:20px;flex-wrap:wrap;gap:12px}
+/* image sections */
+.kgal{overflow:hidden;padding:0}
+.kgtrack{display:flex;gap:18px;width:max-content;animation:k 48s linear infinite;padding:6px 34px}
+.kgcard{width:300px;height:380px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#141416,#0e0e10);flex:0 0 auto}
+.kgcard img{width:100%;height:100%;object-fit:cover;display:block}
+.campaign{position:relative;margin:130px -34px 0;padding:0;height:80vh;min-height:520px;overflow:hidden}
+.campaign>img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.campaign .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.85),rgba(10,10,11,.3) 58%,transparent);display:flex;flex-direction:column;justify-content:center;padding:0 7vw}
+.campaign .ov .mono{color:var(--acid);font-size:12px;letter-spacing:.1em;margin-bottom:14px}
+.campaign h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(40px,8vw,118px);text-transform:uppercase;line-height:.84;color:#f6f3ec}
+.campaign h2 .acid{color:var(--acid)}
+.campaign p{max-width:42ch;color:#e2dfd6;margin-top:18px;font-size:16px;line-height:1.5}
+@media(max-width:820px){.kgcard{width:230px;height:300px}}
+/* drawer */
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(5px);z-index:40;opacity:0;pointer-events:none;transition:.4s}#scrim.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(620px,94vw);background:#101012;border-left:1px solid var(--line);z-index:50;transform:translateX(102%);transition:transform .5s cubic-bezier(.6,.05,.2,1);overflow-y:auto;padding:28px 32px 80px}
+#drawer.on{transform:none}
+.dx{background:none;border:1px solid var(--line);border-radius:30px;padding:9px 16px;font-size:12px;letter-spacing:.08em;color:var(--ink);cursor:none}
+.dvis{margin:20px 0;display:flex;justify-content:center;background:radial-gradient(circle at 50% 30%,#1c1f12,transparent 70%);border-radius:20px;padding:24px}
+.dcat{font-family:'Space Mono',monospace;font-size:12px;color:var(--acid);margin-top:12px}
+.dinfo h2{font-family:'Syne',sans-serif;font-weight:800;font-size:40px;text-transform:uppercase;line-height:.92;margin:8px 0}
+.dsub{color:#b6b2a8;font-size:15px;line-height:1.6;margin-bottom:16px}
+.dprice b{font-size:22px}.dprice s{color:#7d7a72;margin:0 10px}.dprice em{background:var(--acid);color:#0c0c0d;border-radius:6px;font-size:12px;padding:3px 8px;font-style:normal;font-weight:700}
+.dbadges{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.dbadges span{border:1px solid var(--line);border-radius:30px;padding:6px 12px;font-size:11.5px;color:#b6b2a8}
+.dcart{width:100%;background:var(--acid);color:#0c0c0d;border:0;border-radius:12px;padding:16px;font-weight:600;letter-spacing:.06em;margin-bottom:18px;cursor:none}
+.acc{border-top:1px solid var(--line)}.item{border-bottom:1px solid var(--line)}
+.ih{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:14.5px;color:var(--ink);font-family:'Syne',sans-serif;font-weight:700;text-transform:uppercase;cursor:none}
+.ih i{font-style:normal;font-size:20px;color:var(--acid);transition:.2s}.item.open .ih i{transform:rotate(45deg)}
+.ib{display:none;padding:0 0 18px;color:#b6b2a8;font-size:14px;line-height:1.7}.item.open .ib{display:block}
+.ib ul{padding-left:18px}.ib li{margin:5px 0}
+.hero-i{list-style:none;padding:0}.hero-i li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}.hero-i .d{flex:0 0 7px;height:7px;border-radius:50%;background:var(--acid);margin-top:7px}.hero-i b{color:var(--ink)}
+.inci{font-size:12.5px;color:#a7a39a;line-height:1.7;background:#141416;border:1px solid var(--line);border-radius:10px;padding:13px}
+.ph{color:var(--acid);background:#16180e;border:1px dashed #3a4a12;border-radius:10px;padding:11px 13px;font-size:13px}
+.vwrap{display:inline-block;line-height:0}.vimg{display:inline-block;border-radius:16px;object-fit:contain;filter:drop-shadow(0 22px 34px rgba(0,0,0,.32))}
+.rl{opacity:0}
+</style><style id="kin-light">
+:root{--bg:#f4ece1;--ink:#16140f;--mut:#857c6f;--acid:#cdee52;--line:#e3d9cb}
+body{background:var(--bg);color:var(--ink)}
+.blob.b1{background:#e7d9a6;opacity:.5}.blob.b2{background:#f0cdbe;opacity:.5}
+#cur{border-color:#5e6b00;mix-blend-mode:normal}
+.panel{background:linear-gradient(160deg,#fbf6ee,#f1e9dd)}
+.panel .pn{color:#5e6b00}.panel .pb{color:#6f6658}.panel .pf s{color:#9a9183}
+.stat .n{color:#1a1813}
+.kman .acid{color:#5e6b00}
+.kstep:hover{background:#fbf6ee}.kstep .n{color:#5e6b00}.kstep p{color:#6f6658}
+.rcard .st{color:#5e6b00}
+.knl{background:radial-gradient(circle at 50% 0%,#eef0d8,transparent 70%)}
+.kgcard{background:linear-gradient(160deg,#fbf6ee,#f1e9dd)}
+#drawer{background:#fbf6ee}
+.dvis{background:radial-gradient(circle at 50% 30%,#eef0d8,transparent 70%)}
+.dcat{color:#5e6b00}.dsub{color:#6f6658}.dbadges span{color:#6f6658}
+.ih i{color:#5e6b00}.ib{color:#6f6658}
+.inci{color:#6f6658;background:#fbf6ee}
+.ph{color:#5e6b00;background:#eef0d8;border-color:#d8e2a0}
+.hero-i .d{background:#5e6b00}
+</style>
+</head><body>
+<div class="grain"></div><div id="cur"></div>
+<nav><div class="wm">ZDERMA</div><div class="nl"><span>Formulas</span><span>Science</span><span>Ritual</span><span>Journal</span></div><div class="mono" style="font-size:12px">BAG/0</div></nav>
+
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="htag"><span>EST. 2026 · INDIA</span><span>DERMATOLOGY × DESIGN</span></div>
+  <h1 class="hbig">SKIN.<br><span class="o">SCIENCE.</span><br>SORTED.</h1>
+  <div class="hsub">
+    <p>Barrier-first formulas, radically transparent ingredients. Six products engineered to do exactly what they say — nothing louder.</p>
+    <a class="cta" href="#formulas" data-h>Shop the drop ↘</a>
+  </div>
+</section>
+
+<div class="bmq"><div>
+  <span>★ PARABEN-FREE</span><span>★ SULFATE-FREE</span><span>★ BARRIER-FIRST</span><span>★ MADE IN INDIA</span>
+  <span>★ PARABEN-FREE</span><span>★ SULFATE-FREE</span><span>★ BARRIER-FIRST</span><span>★ MADE IN INDIA</span>
+</div></div>
+
+<section id="formulas">
+  <div class="kh"><h2>The<br>Drop</h2><div class="mono">06 FORMULAS / SCROLL →</div></div>
+</section>
+<section class="hscroll" id="hscroll"><div class="htrack" id="htrack"></div></section>
+
+<section>
+  <div class="kh"><h2>The<br>lineup</h2><div class="mono">06 SHOTS · LOOP →</div></div>
+</section>
+<section class="kgal"><div class="kgtrack" id="kgtrack"></div></section>
+
+<section>
+  <div class="kh"><h2>By the<br>numbers</h2><div class="mono">* INDICATIVE</div></div>
+  <div class="stats">
+    <div class="stat rl"><div class="n">0</div><div class="l">Parabens, ever</div></div>
+    <div class="stat rl"><div class="n">0</div><div class="l">Sulfates (SLS/SLES)</div></div>
+    <div class="stat rl"><div class="n">06</div><div class="l">Targeted formulas</div></div>
+    <div class="stat rl"><div class="n">85<span style="font-size:.5em">%</span></div><div class="l">of teens face acne*</div></div>
+  </div>
+</section>
+
+<section class="campaign">
+  <img src="img/hero-model.jpeg" alt="ZDERMA — visible results" onerror="this.parentNode.style.display='none'">
+  <div class="ov">
+    <div class="mono">THE ZDERMA EFFECT</div>
+    <h2>Skin that<br><span class="acid">speaks.</span></h2>
+    <p>Barrier-first formulas, dermatologist-minded. Real ingredients, real texture, real results — no theatre.</p>
+  </div>
+</section>
+
+<section>
+  <div class="kh"><h2>Manifesto</h2><div class="mono">/01</div></div>
+  <p class="kman" id="kman">Healthy skin starts at the <span class="acid">barrier.</span> We formulate to protect it, hydrate it and respect the microbiome — with science you can actually read.</p>
+</section>
+
+<section>
+  <div class="kh"><h2>The<br>ritual</h2><div class="mono">04 STEPS</div></div>
+  <div class="kr">
+    <div class="kstep rl"><div class="n">/01</div><h4>Cleanse</h4><p>Pick your match — Normal-to-Dry, Very-Dry or Acne-Prone.</p></div>
+    <div class="kstep rl"><div class="n">/02</div><h4>Defend</h4><p>Anti-pollution mist. A prebiotic shield against urban smog.</p></div>
+    <div class="kstep rl"><div class="n">/03</div><h4>Moisturise</h4><p>Ultra Hydration cream — face or body. Barrier sealed.</p></div>
+    <div class="kstep rl"><div class="n">/04</div><h4>Repeat</h4><p>Twice daily. Consistency beats everything in skincare.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kh"><h2>Loud<br>reviews</h2><div class="mono">PLACEHOLDER</div></div>
+  <div class="rmq"><div class="tr">
+    <div class="rcard"><div class="st">★★★★★</div><p>"The very-dry cleanser doesn't leave me tight. Game over."</p><div class="who">— placeholder</div></div>
+    <div class="rcard"><div class="st">★★★★★</div><p>"Mist lives on my desk. Skin looks alive by 6pm."</p><div class="who">— placeholder</div></div>
+    <div class="rcard"><div class="st">★★★★★</div><p>"Acne cleanser cleared my chin in three weeks."</p><div class="who">— placeholder</div></div>
+    <div class="rcard"><div class="st">★★★★★</div><p>"Ingredient lists I can read. Finally."</p><div class="who">— placeholder</div></div>
+    <div class="rcard"><div class="st">★★★★★</div><p>"The very-dry cleanser doesn't leave me tight. Game over."</p><div class="who">— placeholder</div></div>
+    <div class="rcard"><div class="st">★★★★★</div><p>"Mist lives on my desk. Skin looks alive by 6pm."</p><div class="who">— placeholder</div></div>
+  </div></div>
+</section>
+
+<section>
+  <div class="knl">
+    <div class="mono acid">JOIN THE DROP LIST</div>
+    <h2>Don't<br>miss out</h2>
+    <div class="field"><input placeholder="your@email.com"/><button data-h>Subscribe</button></div>
+  </div>
+</section>
+
+<footer><div class="big">ZDERMA</div>
+  <div class="fr"><span>© 2026 ZDERMA — SKIN. SCIENCE. SORTED.</span><span>Showcase preview · Bold-Kinetic direction</span></div>
+</footer>
+
+<div id="scrim" onclick="closeDrawer()"></div><div id="drawer" data-lenis-prevent></div>
+
+<svg width="0" height="0"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
+
+<script>const PRODUCTS=[{"full": "ZDERMA Face Cleanser — Normal to Dry Skin", "name": "Face Cleanser — Normal to Dry Skin", "cat": "Cleanser", "vessel": "bottle", "accent": "#E5A487", "handle": "zderma-face-cleanser-normal-to-dry-skin", "img": "img/zderma-face-cleanser-normal-to-dry-skin.png", "subtitle": "A gentle, hydrating face wash that cleanses without stripping — for normal to dry skin.", "price": "399", "compare": "499", "size": "100 g", "badges": ["Paraben-free", "Sulfate-free", "Normal–Dry"], "skin": "Skin type: Normal to Dry.  Concerns: dryness, dehydration, compromised barrier.", "benefits": ["Gently removes dirt & impurities", "Provides hydration and relief from dryness", "Enhances the skin's natural barrier for healthier, smoother skin"], "hero": [["Niacinamide", "supports the barrier, evens tone"], ["Aloe Vera", "soothes & hydrates"], ["Plant-Based Betaine", "osmoprotectant; protects keratinocytes from dehydration & balances skin water"], ["Lactic Acid", "gentle, hydrating exfoliation"], ["Olive Extract", "nourishes & conditions"]], "inci": "Water, Cocamidopropyl Betaine, Sodium Lauroyl Ethylisethionate, Sodium Methyl Oleoyl Taurate, Lauryl Glucoside, Cocoglucoside, Sodium Lauroyl Sarcosinate, Sodium Lactate, Sodium Gluconate, Propylene Glycol, Glycerin, Cetyl Alcohol, Niacinamide, Betaine, Phenoxyethanol, PEG-150 Distearate, Cetearyl Alcohol, Acrylates Crosspolymer, Lactic Acid, Aloe Barbadensis Leaf Extract, Olea Europaea (Olive) Extract, Fragrance, Triethanolamine.", "usage": "Apply cleanser, gently massage onto damp skin, then rinse with water. Use morning and night.", "routine": "Step 1 — Cleanse (AM & PM). Follow with mist/toner → serum → moisturizer → SPF (AM).", "warnings": "For external use only. Avoid the eye area; if contact occurs, rinse thoroughly with water. Patch test 24 hours before first use (apply a small amount to the inner forearm or behind the ear; if no redness, itching or irritation appears, it is suitable for use). Discontinue use if irritation, redness or rash develops and consult a dermatologist if it persists. Store in a cool, dry place away from direct sunlight. Keep out of reach of children.\nContains AHA/BHA — may increase the skin's sensitivity to the sun; use a broad-spectrum sunscreen daily.", "safety": "[To be added] Dermatological / lab testing details — test type, panel size, duration, result.", "legal": "Mfd by: [—]. Mktd by: [ZDERMA]. Country of Origin: India. MRP ₹[—] incl. taxes. Exp: [N] months.", "desc": "ZDERMA Face Cleanser for normal to dry skin gently removes dirt and impurities while providing hydration and relief from dryness. Powered by Niacinamide, Aloe Vera, plant-based Betaine and Lactic Acid, it supports the skin's natural barrier to leave skin healthier, smoother and comfortably clean."}, {"full": "ZDERMA Face Cleanser — Dry to Very Dry Skin", "name": "Face Cleanser — Dry to Very Dry Skin", "cat": "Cleanser", "vessel": "bottle", "accent": "#DCC196", "handle": "zderma-face-cleanser-dry-to-very-dry-skin", "img": "img/zderma-face-cleanser-dry-to-very-dry-skin.jpeg", "subtitle": "A deeply nourishing cleanser with amino acids & NMF that cleanses while replenishing — for dry to very dry skin.", "price": "449", "compare": "549", "size": "100 g", "badges": ["Paraben-free", "Sulfate-free", "Dry–Very Dry"], "skin": "Skin type: Dry to Very Dry.  Concerns: dryness, dehydration, rough texture, barrier support.", "benefits": ["Gently removes dirt & impurities", "Provides hydration and relief from dryness", "Amino acids support collagen & skin structure", "NMF retains water in the stratum corneum", "Strengthens the natural barrier"], "hero": [["Niacinamide", "supports the barrier, evens tone"], ["Aloe Vera", "soothes & hydrates"], ["Plant-Based Betaine", "osmoprotectant; protects against dehydration"], ["Amino Acids", "support collagen & skin structure"], ["Geranium Essential Oil", "refreshing botanical"]], "inci": "Water, Cocamidopropyl Betaine, Sodium Lauroyl Sarcosinate, Sodium Lauroyl Ethylisethionate, Sodium Methyl Oleoyl Taurate, Lauryl Glucoside, Cocoglucoside, Cetyl Alcohol, Sodium Lactate, Sodium Gluconate, Propylene Glycol, Glycerin, Niacinamide, Betaine, Phenoxyethanol, PEG-150 Distearate, Cetearyl Alcohol, Xanthan Gum, Sodium PCA, Panthenol, Sodium Hyaluronate, Proline, Hydroxyproline, Aloe Barbadensis Leaf Extract, Olea Europaea (Olive) Extract, Lactic Acid, Pelargonium Graveolens (Geranium) Oil, Triethanolamine.", "usage": "Apply cleanser, gently massage onto damp skin, then rinse with water. Use morning and night.", "routine": "Step 1 — Cleanse (AM & PM). Follow with mist/toner → serum → moisturizer → SPF (AM).", "warnings": "For external use only. Avoid the eye area; if contact occurs, rinse thoroughly with water. Patch test 24 hours before first use (apply a small amount to the inner forearm or behind the ear; if no redness, itching or irritation appears, it is suitable for use). Discontinue use if irritation, redness or rash develops and consult a dermatologist if it persists. Store in a cool, dry place away from direct sunlight. Keep out of reach of children.\nContains AHA/BHA — may increase the skin's sensitivity to the sun; use a broad-spectrum sunscreen daily.", "safety": "[To be added] Dermatological / lab testing details — test type, panel size, duration, result.", "legal": "Mfd by: [—]. Mktd by: [ZDERMA]. Country of Origin: India. MRP ₹[—] incl. taxes. Exp: [N] months.", "desc": "Formulated for dry to very dry skin, this cleanser gently lifts dirt and impurities while delivering deep hydration. Niacinamide, Aloe Vera, plant-based Betaine, amino acids and a natural moisturizing factor (NMF) help retain water in the skin and reinforce the barrier for soft, supple, healthy-looking skin."}, {"full": "ZDERMA Face Cleanser — Acne-Prone Skin", "name": "Face Cleanser — Acne-Prone Skin", "cat": "Cleanser", "vessel": "bottle", "accent": "#D17B60", "handle": "zderma-face-cleanser-acne-prone-skin", "img": "img/zderma-face-cleanser-acne-prone-skin.jpeg", "subtitle": "A microbiome-balancing cleanser with Salicylic Acid, Willow Bark & Tea Tree — for acne-prone skin.", "price": "499", "compare": "599", "size": "100 g", "badges": ["Paraben-free", "Sulfate-free", "Salicylic Acid"], "skin": "Skin type: Acne-Prone / Oily.  Concerns: acne, excess sebum, inflammation, blemishes & marks.", "benefits": ["Balances the skin's microbiota to maintain skin health", "Reduces sebum secretion and inflammation", "Diminishes imperfections caused by acne"], "hero": [["Salicylic Acid (BHA)", "unclogs pores, reduces breakouts"], ["Willow Bark Extract", "natural source of salicylates; soothes"], ["Tea Tree Oil", "purifying, helps blemishes"], ["Aloe Vera", "soothes"], ["Lactic Acid", "gentle exfoliation"]], "inci": "Water, Cocamidopropyl Betaine, Sodium Lauroyl Ethylisethionate, Sodium Methyl Oleoyl Taurate, Lauryl Glucoside, Cocoglucoside, Sodium Lauroyl Sarcosinate, Cetyl Alcohol, Propylene Glycol, Glycerin, Salicylic Acid, Salix Alba (Willow) Bark Extract, Melaleuca Alternifolia (Tea Tree) Leaf Oil, Aloe Barbadensis Leaf Extract, Olea Europaea (Olive) Extract, Cetearyl Alcohol, PEG-150 Distearate, Phenoxyethanol, Ethylhexylglycerin, Sodium Gluconate, Acrylates Crosspolymer, Lactic Acid, Fragrance, Triethanolamine.   (Marked TENTATIVE in source — confirm.)", "usage": "Apply cleanser, gently massage onto damp skin, then rinse with water. Use morning and night.", "routine": "Step 1 — Cleanse (AM & PM). Follow with treatment/serum → oil-free moisturizer → SPF (AM).", "warnings": "For external use only. Avoid the eye area; if contact occurs, rinse thoroughly with water. Patch test 24 hours before first use (apply a small amount to the inner forearm or behind the ear; if no redness, itching or irritation appears, it is suitable for use). Discontinue use if irritation, redness or rash develops and consult a dermatologist if it persists. Store in a cool, dry place away from direct sunlight. Keep out of reach of children.\nContains AHA/BHA — may increase the skin's sensitivity to the sun; use a broad-spectrum sunscreen daily. Tea Tree Oil may be sensitising for some — patch test advised.", "safety": "[To be added] Dermatological / lab testing details — test type, panel size, duration, result.", "legal": "Mfd by: [—]. Mktd by: [ZDERMA]. Country of Origin: India. MRP ₹[—] incl. taxes. Exp: [N] months.", "desc": "A cleanser designed for acne-prone skin that helps balance the skin's microbiota to maintain skin health. Salicylic Acid, Willow Bark Extract and Tea Tree Oil help reduce excess sebum and inflammation and diminish imperfections caused by acne, while Aloe Vera and Lactic Acid keep skin comfortable."}, {"full": "ZDERMA Intense Hydration Body Cream", "name": "Intense Hydration Body Cream", "cat": "Body", "vessel": "tube", "accent": "#EDC089", "handle": "zderma-intense-hydration-body-cream", "img": "img/zderma-intense-hydration-body-cream.jpeg", "subtitle": "Intense, long-lasting moisturization with nourishing butters & Omega oil for instantly softer, smoother skin.", "price": "699", "compare": "899", "size": "200 g", "badges": ["Paraben-free", "Sulfate-free", "Body"], "skin": "Skin type: Dry to Very Dry (body).  Concerns: dryness, rough knees/elbows, loss of elasticity.", "benefits": ["Delivers intense, long-lasting moisturization", "Skin instantly feels smoother & better moisturized", "Significantly boosts hydration in one application — softer, more elastic skin", "Strengthens the natural barrier", "Amino acids support collagen; NMF retains water"], "hero": [["Omega Oil", "replenishes lipids"], ["Niacinamide", "supports the barrier"], ["Mango Butter", "rich emollient"], ["Kokum Butter", "deeply nourishing"], ["Amino Acids", "support collagen & structure"], ["Olive Extract", "conditions"]], "inci": "Water, Glycerin, Olive Oil Derivatives, Butyrospermum Parkii (Shea) Butter, Garcinia Indica (Kokum) Seed Butter, Mangifera Indica (Mango) Seed Butter, Coco-Caprylate/Caprate, Caprylic/Capric Triglyceride, Sodium PCA, Panthenol, Sodium Hyaluronate, Proline, Hydroxyproline, Phenoxyethanol, Omega Oil, Acrylates Crosspolymer, Niacinamide, Aloe Barbadensis Leaf Extract, Olea Europaea (Olive) Extract, Fragrance, Polysorbate 20, Sodium Gluconate, Colloidal Silver, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Triethanolamine.", "usage": "Apply to hands and body and massage until absorbed. Apply a second layer on drier/rougher areas like knees & elbows. Reapply as required. Use at least twice a day for best results.", "routine": "Body care — apply AM & PM, ideally after bathing on slightly damp skin.", "warnings": "For external use only. Avoid the eye area; if contact occurs, rinse thoroughly with water. Patch test 24 hours before first use (apply a small amount to the inner forearm or behind the ear; if no redness, itching or irritation appears, it is suitable for use). Discontinue use if irritation, redness or rash develops and consult a dermatologist if it persists. Store in a cool, dry place away from direct sunlight. Keep out of reach of children.\nContains AHA/BHA — may increase the skin's sensitivity to the sun; use a broad-spectrum sunscreen daily.", "safety": "[To be added] Dermatological / lab testing details — test type, panel size, duration, result.", "legal": "Mfd by: [—]. Mktd by: [ZDERMA]. Country of Origin: India. MRP ₹[—] incl. taxes. Exp: [N] months.", "desc": "An intensely hydrating body cream that delivers long-lasting moisturization and improves overall skin health. A blend of Mango & Kokum butters, Omega oil, Niacinamide, amino acids and olive extracts makes skin instantly smoother, softer and more elastic, significantly boosting hydration from the very first application."}, {"full": "ZDERMA Ultra Hydration Face Cream", "name": "Ultra Hydration Face Cream", "cat": "Moisturiser", "vessel": "jar", "accent": "#ECB1AB", "handle": "zderma-ultra-hydration-face-cream", "img": "img/zderma-ultra-hydration-face-cream.jpeg", "subtitle": "An ultra-rich, barrier-repairing face cream with Oat Oil, Niacinamide & butters — for dry to very dry skin.", "price": "799", "compare": "999", "size": "50 g", "badges": ["Paraben-free", "Sulfate-free", "Barrier Repair"], "skin": "Skin type: Dry to Very Dry.  Concerns: dehydration, weakened barrier, dullness, early signs of ageing.", "benefits": ["Significantly increases hydration in one application — supple, soft skin", "Strengthens the natural barrier", "Amino acids support collagen & skin structure", "NMF retains water in the stratum corneum"], "hero": [["Oat Oil", "soothing, lipid-rich"], ["Niacinamide", "supports the barrier"], ["Butters (Shea, Kokum, Mango)", "rich moisturization"], ["Amino Acids", "support collagen & structure"], ["Sodium PCA", "natural moisturizing factor"]], "inci": "Water, Glycerin, Olive Oil Derivatives, Butyrospermum Parkii (Shea) Butter, Garcinia Indica (Kokum) Seed Butter, Mangifera Indica (Mango) Seed Butter, Coco-Caprylate/Caprate, Caprylic/Capric Triglyceride, Sodium PCA, Panthenol, Sodium Hyaluronate, Proline, Hydroxyproline, Phenoxyethanol, Acrylates Crosspolymer, Niacinamide, Fragrance, Aloe Barbadensis Leaf Extract, Olea Europaea (Olive) Extract, Polysorbate 20, Sodium Gluconate, Colloidal Silver, Oat (Avena Sativa) Oil, Lactic Acid, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Triethanolamine.", "usage": "Apply after cleansing and toning (and after any serums). Take an adequate amount, smooth over face and neck and massage gently until fully absorbed. Use morning and night.", "routine": "Final step — Moisturize (AM & PM), after cleansing, toning and serums; in the AM, follow with SPF.", "warnings": "For external use only. Avoid the eye area; if contact occurs, rinse thoroughly with water. Patch test 24 hours before first use (apply a small amount to the inner forearm or behind the ear; if no redness, itching or irritation appears, it is suitable for use). Discontinue use if irritation, redness or rash develops and consult a dermatologist if it persists. Store in a cool, dry place away from direct sunlight. Keep out of reach of children.\nContains AHA/BHA — may increase the skin's sensitivity to the sun; use a broad-spectrum sunscreen daily.", "safety": "[To be added] Dermatological / lab testing details — test type, panel size, duration, result.", "legal": "Mfd by: [—]. Mktd by: [ZDERMA]. Country of Origin: India. MRP ₹[—] incl. taxes. Exp: [N] months.", "desc": "An ultra-rich face cream for dry to very dry skin that significantly increases hydration from a single application, leaving skin supple and soft. Oat Oil, Niacinamide, nourishing butters, amino acids and Sodium PCA strengthen the natural barrier and lock in moisture for healthier, smoother skin."}, {"full": "ZDERMA Skin Defence Mist — Anti-Pollution  (final name TBD)", "name": "Skin Defence Mist — Anti-Pollution  (final name TBD)", "cat": "Mist", "vessel": "mist", "accent": "#9DC0B6", "handle": "zderma-skin-defence-mist", "img": "img/zderma-skin-defence-mist.jpeg", "subtitle": "A prebiotic anti-pollution mist that cleanses, shields and revives city-stressed skin.", "price": "599", "compare": "749", "size": "100 ml", "badges": ["Paraben-free", "Prebiotic", "Anti-Pollution"], "skin": "Skin type: All skin types.  Concerns: pollution exposure, dullness, irritation, premature ageing.", "benefits": ["Cleanses skin exposed to indoor & outdoor pollution", "Reduces PM2.5 adhesion; chelates heavy metals (cadmium, lead)", "Limits free-radical activity & pollutant damage", "Prevents pollution-induced irritation & premature ageing", "Purifies dull, devitalized skin for a luminous, healthy look"], "hero": [["Alteromonas Ferment Extract", "prebiotic biomimetic shield vs. pollution"], ["Moringa Oil", "anti-pollution, conditioning"], ["Sodium Lactate", "hydration / NMF"], ["Aloe Vera", "soothes"], ["Vitamin E", "antioxidant"]], "inci": "Water, Glycerin, Cocamidopropyl Betaine, Caprylyl/Capryl Glucoside, Sodium Methyl Cocoyl Taurate, Butylene Glycol, Alteromonas Ferment Extract, Moringa Oil, Aloe Barbadensis Leaf Extract, Olea Europaea (Olive) Extract, Sodium Gluconate, Sodium Lactate, Tocopherol (Vitamin E), Phenoxyethanol, Ethylhexylglycerin, Polysorbate, Colloidal Silver.", "usage": "Hold the container a little away from the face, spray an adequate amount, then gently wipe off with a cleansing pad or soft cloth. Use as needed through the day.", "routine": "Use after cleansing or any time to refresh/cleanse; can be used before serum & moisturizer.", "warnings": "For external use only. Avoid the eye area; if contact occurs, rinse thoroughly with water. Patch test 24 hours before first use (apply a small amount to the inner forearm or behind the ear; if no redness, itching or irritation appears, it is suitable for use). Discontinue use if irritation, redness or rash develops and consult a dermatologist if it persists. Store in a cool, dry place away from direct sunlight. Keep out of reach of children. Avoid spraying directly into eyes; for adults, do not inhale the spray.", "safety": "[To be added] Dermatological / lab testing details — test type, panel size, duration, result.", "legal": "Mfd by: [—]. Mktd by: [ZDERMA]. Country of Origin: India. MRP ₹[—] incl. taxes. Exp: [N] months.", "desc": "A prebiotic biomimetic shield against urban pollution and smog. Powered by Alteromonas Ferment Extract, Moringa oil, Sodium Lactate and Aloe Vera, the mist cleanses skin exposed to pollution, reduces the adhesion of PM2.5, chelates heavy metals such as cadmium and lead, limits free-radical activity and helps prevent pollution-induced irritation and premature ageing — for purified, luminous, healthy-looking skin."}];</script>
+<script>
+function vesselSVG(p, big){
+  const c=p.accent, w=big?260:150;
+  const lab = big? 22 : 13;
+  if(p.vessel==='jar'){
+    return `<svg viewBox="0 0 200 220" width="${w}" class="vsl" aria-hidden="true">
+      <ellipse cx="100" cy="206" rx="58" ry="10" fill="rgba(0,0,0,.08)"/>
+      <rect x="44" y="78" width="112" height="120" rx="20" fill="${c}"/>
+      <rect x="44" y="78" width="112" height="120" rx="20" fill="url(#sh)"/>
+      <rect x="40" y="58" width="120" height="34" rx="14" fill="${c}" filter="brightness(.9)"/>
+      <rect x="40" y="58" width="120" height="34" rx="14" fill="#1c1a19" opacity=".18"/>
+      <rect x="58" y="116" width="84" height="58" rx="8" fill="#fff" opacity=".92"/>
+      <text x="100" y="140" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="${lab}" letter-spacing="3" fill="#1c1a19">ZDERMA</text>
+      <text x="100" y="160" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="9" letter-spacing="1.5" fill="#6b615c">${p.cat.toUpperCase()}</text>
+    </svg>`;
+  }
+  if(p.vessel==='tube'){
+    return `<svg viewBox="0 0 200 230" width="${w}" class="vsl" aria-hidden="true">
+      <ellipse cx="100" cy="214" rx="40" ry="9" fill="rgba(0,0,0,.08)"/>
+      <rect x="70" y="40" width="60" height="22" rx="6" fill="#1c1a19" opacity=".8"/>
+      <path d="M68 62 H132 L150 210 H50 Z" fill="${c}"/>
+      <path d="M68 62 H132 L150 210 H50 Z" fill="url(#sh)"/>
+      <rect x="64" y="96" width="72" height="76" rx="8" fill="#fff" opacity=".92"/>
+      <text x="100" y="126" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="${lab}" letter-spacing="3" fill="#1c1a19">ZDERMA</text>
+      <text x="100" y="148" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="9" letter-spacing="1.5" fill="#6b615c">${p.cat.toUpperCase()}</text>
+    </svg>`;
+  }
+  if(p.vessel==='mist'){
+    return `<svg viewBox="0 0 200 240" width="${w}" class="vsl" aria-hidden="true">
+      <ellipse cx="100" cy="224" rx="46" ry="9" fill="rgba(0,0,0,.08)"/>
+      <rect x="84" y="20" width="32" height="20" rx="4" fill="#1c1a19" opacity=".82"/>
+      <rect x="92" y="38" width="16" height="18" fill="#1c1a19" opacity=".5"/>
+      <rect x="74" y="54" width="52" height="14" rx="4" fill="#1c1a19" opacity=".7"/>
+      <rect x="66" y="68" width="68" height="150" rx="16" fill="${c}"/>
+      <rect x="66" y="68" width="68" height="150" rx="16" fill="url(#sh)"/>
+      <rect x="78" y="110" width="44" height="78" rx="6" fill="#fff" opacity=".92"/>
+      <text x="100" y="150" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="${big?15:11}" letter-spacing="2" fill="#1c1a19">ZDERMA</text>
+      <text x="100" y="168" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="7.5" letter-spacing="1" fill="#6b615c">MIST</text>
+    </svg>`;
+  }
+  // bottle (pump)
+  return `<svg viewBox="0 0 200 250" width="${w}" class="vsl" aria-hidden="true">
+    <ellipse cx="100" cy="234" rx="50" ry="9" fill="rgba(0,0,0,.08)"/>
+    <rect x="86" y="18" width="28" height="26" rx="4" fill="#1c1a19" opacity=".82"/>
+    <rect x="92" y="8" width="16" height="14" rx="3" fill="#1c1a19" opacity=".6"/>
+    <rect x="78" y="44" width="44" height="14" rx="4" fill="#1c1a19" opacity=".7"/>
+    <rect x="62" y="58" width="76" height="170" rx="18" fill="${c}"/>
+    <rect x="62" y="58" width="76" height="170" rx="18" fill="url(#sh)"/>
+    <rect x="76" y="104" width="48" height="92" rx="6" fill="#fff" opacity=".92"/>
+    <text x="100" y="146" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="${big?15:11}" letter-spacing="2" fill="#1c1a19">ZDERMA</text>
+    <text x="100" y="164" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="7.5" letter-spacing="1" fill="#6b615c">${p.cat.toUpperCase()}</text>
+  </svg>`;
+}
+
+function vessel(p, big){
+  const w=big?260:150, svg=vesselSVG(p,big);
+  if(!p.img) return svg;
+  return `<span class="vwrap"><img class="vimg" src="${p.img}" alt="${esc(p.name)}" style="width:${w}px;height:auto" onerror="this.style.display='none';this.parentNode.querySelector('.vsvg').style.display='inline-block'"><span class="vsvg" style="display:none">${svg}</span></span>`;
+}
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function ul(a){return a&&a.length?("<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>"):"";}
+
+function drawerHTML(p){
+  const off=Math.round((1-(+p.price)/(+p.compare))*100);
+  const hero=`<ul class="hero-i">${p.hero.map(h=>`<li><span class="d"></span><span><b>${esc(h[0])}</b>${h[1]?(" — "+esc(h[1])):""}</span></li>`).join("")}</ul>`;
+  const acc=[
+    ["Description","<p>"+esc(p.desc)+"</p>",1],
+    ["Key Benefits",ul(p.benefits),0],
+    ["Key Ingredients",hero,0],
+    ["Full Ingredients (INCI)",`<div class="inci">${esc(p.inci)}</div>`,0],
+    ["How to Use","<p>"+esc(p.usage)+"</p>",0],
+    ["Routine Order","<p>"+esc(p.routine)+"</p>",0],
+    ["Warnings & Precautions","<p>"+esc(p.warnings)+"</p>",0],
+    ["Safety Testing",`<div class="ph">${esc(p.safety)}</div>`,0],
+    ["Legal & Compliance",`<div class="ph">${esc(p.legal)}</div>`,0],
+  ].map(([t,b,o])=>`<div class="item${o?' open':''}"><button class="ih" onclick="this.parentNode.classList.toggle('open')"><span>${esc(t)}</span><i>+</i></button><div class="ib">${b}</div></div>`).join("");
+  return `<button class="dx" onclick="closeDrawer()">Close ✕</button>
+    <div class="dgrid">
+      <div class="dvis" style="--c:${p.accent}">${vessel(p,true)}</div>
+      <div class="dinfo">
+        <div class="dcat">${esc(p.cat)} · ${esc(p.size)}</div>
+        <h2>${esc(p.name)}</h2>
+        <p class="dsub">${esc(p.subtitle)}</p>
+        <div class="dprice"><b>₹${p.price}</b><s>₹${p.compare}</s><em>-${off}%</em></div>
+        <div class="dbadges">${p.badges.map(b=>`<span>${esc(b)}</span>`).join("")}</div>
+        <button class="dcart">Add to bag — showcase only</button>
+        <div class="acc">${acc}</div>
+      </div>
+    </div>`;
+}
+function openDrawer(i){const p=PRODUCTS[i];const d=document.getElementById('drawer');d.innerHTML=drawerHTML(p);document.getElementById('scrim').classList.add('on');d.classList.add('on');document.body.style.overflow='hidden';}
+function closeDrawer(){document.getElementById('scrim').classList.remove('on');document.getElementById('drawer').classList.remove('on');document.body.style.overflow='';}
+</script>
+<script>
+// product panels
+document.getElementById('htrack').innerHTML=PRODUCTS.map((p,i)=>`
+ <div class="panel" data-h>
+   <div class="pn">/0${i+1} — ${esc(p.cat).toUpperCase()}</div>
+   <div class="pv">${vessel(p,true)}</div>
+   <h3>${esc(p.name)}</h3>
+   <div class="pb">${esc(p.subtitle)}</div>
+   <div class="pf"><div><b>₹${p.price}</b><s>₹${p.compare}</s></div><button class="open" data-h onclick="openDrawer(${i})">Open ↗</button></div>
+ </div>`).join("");
+// product gallery strip
+document.getElementById('kgtrack').innerHTML=PRODUCTS.concat(PRODUCTS).map(p=>`<div class="kgcard"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"></div>`).join("");
+// custom cursor
+const cur=document.getElementById('cur');let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;});
+(function loop(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop);})();
+function bindH(){document.querySelectorAll('[data-h]').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.style.width='54px';cur.style.height='54px';cur.style.background='rgba(214,255,63,.25)';});el.addEventListener('mouseleave',()=>{cur.style.width='26px';cur.style.height='26px';cur.style.background='transparent';});});}
+bindH();
+// wrap manifesto words
+(function(){const el=document.getElementById('kman');const html=el.innerHTML;el.innerHTML=html.replace(/(<span[^>]*>.*?<\/span>|[^\s<]+)/g,'<span class="w">$1</span> ');})();
+// motion
+window.addEventListener('load',()=>{
+ try{
+  const lenis=new Lenis({lerp:.085});function raf(t){lenis.raf(t);requestAnimationFrame(raf);}requestAnimationFrame(raf);
+  if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);lenis.on('scroll',ScrollTrigger.update);
+   gsap.from('.hbig',{y:80,opacity:0,duration:1.1,ease:'power4.out',stagger:.05});
+   gsap.utils.toArray('.rl').forEach(el=>{gsap.set(el,{opacity:1});gsap.from(el,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}});});
+   gsap.from('.kman .w',{opacity:.12,stagger:.04,scrollTrigger:{trigger:'#kman',start:'top 80%',end:'bottom 60%',scrub:true}});
+   const track=document.getElementById('htrack');const wrap=document.getElementById('hscroll');
+   const dist=()=>track.scrollWidth-wrap.clientWidth+40;
+   gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#hscroll',start:'top 12%',end:()=>'+='+dist(),scrub:1,pin:true,invalidateOnRefresh:true}});
+  } else {document.querySelectorAll('.rl').forEach(e=>e.style.opacity=1);}
+ }catch(e){document.querySelectorAll('.rl').forEach(el=>el.style.opacity=1);}
+});
+</script>
+</body></html>
